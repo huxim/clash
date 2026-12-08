@@ -22,7 +22,6 @@
 @@||track.synology.com^$important
 @@||www.123cha.com^$important
 @@||ntalker.com^$important
-||https://www.meituan.com^$important
 ||wpad.lan^$important
 ||ws4.stream.huya.com^$important
 ||ws.stream.huya.com^$important
@@ -76,7 +75,6 @@
 ||duomeng.cn^
 ||epsilon.com^
 ||fraudmetrix.cn^
-||go-mpulse^
 ||jimdo.com^
 ||ntalker.com^
 ||tanx.com^
