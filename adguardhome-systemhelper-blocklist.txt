@@ -82,25 +82,26 @@
 
 ! --- C4 可选：vivo 其他遥测组件，默认注释，按需取消 "! " 启用 ---
 ! com.bbk.iqoo.logsystem（BBKLOG，persistent=true）
-! ||f-up.vivo.com.cn^
-! ||ro-up.vivo.com.cn^
-! ||err-up.vivo.com.cn^
+||f-up.vivo.com.cn^
+||ro-up.vivo.com.cn^
+||err-up.vivo.com.cn^
 ! com.vivo.abe / com.vivo.vms / com.vivo.aiengine 的上报端点
-! ||abeacdataort-stsdk.vivo.com.cn^
-! ||vpushort-stsdk.vivo.com.cn^
-! ||ecprivacyort-stsdk.vivo.com.cn^
-! ||appstoreort-stsdk.vivo.com.cn^
-! ||vcode-od.vivo.com.cn^
-! ||vcode-api.vivo.com.cn^
-! ||dsplog.vivo.com.cn^
-! ||tdc.vivo.com.cn^
-! ||unified-id-api.vivo.com.cn^
+||abeacdataort-stsdk.vivo.com.cn^
+||vpushort-stsdk.vivo.com.cn^
+||ecprivacyort-stsdk.vivo.com.cn^
+||appstoreort-stsdk.vivo.com.cn^
+||vcode-od.vivo.com.cn^
+||vcode-api.vivo.com.cn^
+||dsplog.vivo.com.cn^
+||tdc.vivo.com.cn^
+||unified-id-api.vivo.com.cn^
 !
 ! stsdk 埋点大量使用 <业务前缀>-stsdk.vivo.com.cn 连字符命名，
 ! *.stsdk.vivo.com.cn 这类通配匹配不到，需逐条列举；
 ! 若 AdGuard Home 版本支持通配符，可试 ||*-stsdk.vivo.com.cn^
 ! （com.vivo.networkimprove 上报 moni-*stsdk.vivo.com.cn）
 ! 用查询日志确认是否命中，不建议一上来就整域封 vivo.com.cn。
+||*-stsdk.vivo.com.cn^
 
 ! -------------------------------------------------------------------
 ! [D 组] 不建议全局封 —— 误伤风险高，仅作记录，保持注释状态
