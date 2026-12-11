@@ -1,0 +1,139 @@
+! ===================================================================
+! SystemHelper / 联通 DM 上报 —— AdGuard Home 拦截规则
+! 生成日期 : 2026-11-08    最后更新 : 2026-12-11
+! 目标设备 : vivo X300 Pro (V2502DA) / Android 16
+! 用法     : AdGuard Home -> 过滤器 -> 自定义过滤规则 -> 粘贴 -> 应用
+! 语法     : ||domain^  拦截该域名及其全部子域（Adblock 规则语法）
+! 依据     : GitHub systemhelper-blocker 逆向报告 + 公开技术社区抓包整理
+!            + TelemetryCleaner/docs/reports/vivo-telemetry-components.md
+! ===================================================================
+
+! -------------------------------------------------------------------
+! [A 组] 必封 —— 已确认的联通 DM 注册/上报端点
+! -------------------------------------------------------------------
+! http://dm.wo.com.cn:18080/register     明文 HTTP 回退端点
+! https://dm.wo.com.cn:18081/register    默认 HTTPS 端点
+! 上报载荷：IMEI / IMSI / ICCID、基站与经纬度、已装应用列表、
+!           24h 应用使用时长、分卡与 WLAN 流量明细
+! 触发类型：F 首次开机 / B 开机 / S 定时(24h) / T SIM 变更 /
+!           A 应用使用情况 / R 信号与位置补报
+||dm.wo.com.cn^
+
+! -------------------------------------------------------------------
+! [B 组] 扩展 —— 同批曝光的小米 HyperOS「系统安全组件」与遥测端点
+! 说明：vivo 本机不会发起这些请求，封禁对这台手机无副作用；
+!       用于家里其他小米/Redmi 设备或作为 DNS 层统一兜底。
+!       若小米设备出现系统更新、查找设备、应用商店异常，
+!       把对应行首加上 "! " 注释掉即可。
+! -------------------------------------------------------------------
+||fraud-detection.engine.miui.com^
+||flash.sec.miui.com^
+||virus-engine.sec.miui.com^
+||adv.sec.miui.com^
+||xlmc.sec.miui.com^
+||etl.xlmc.sec.miui.com^
+||security.browser.miui.com^
+||data.sec.miui.com^
+||mazu.sec.miui.com^
+||cse.avlyun.sec.miui.com^
+||ixav-cse.avlyun.com^
+||logupdate.avlyun.sec.miui.com^
+||sec-cdn.open.mistat.xiaomi.com^
+||data.mistat.xiaomi.com^
+||mistat.xiaomi.com^
+||tracking.miui.com^
+||tracking.intl.miui.com^
+||stat.miui.com^
+||stat.xiaomi.com^
+||sdkconfig.xiaomi.com^
+||mqs-log.miui.com^
+||events.miui.com^
+||logs.n.xiaomi.com^
+||mon.n.xiaomi.com^
+||report.n.xiaomi.com^
+||bugreport.xiaomi.net^
+||bugreport.pt.xiaomi.com^
+||log.pt.xiaomi.com^
+||ad.mi.com^
+||ad.miui.com^
+||ad.xiaomi.com^
+||api.ads.xiaomi.com^
+||a.union.mi.com^
+||a.union.xiaomi.com^
+||adv.l7.34.sec.miui.com^
+
+! -------------------------------------------------------------------
+! [C 组] 新增 2026-12-11 —— com.vivo.devicereg 及 vivo 原生遥测端点
+! 依据：vivo X200 Ultra (OriginOS 6 / Android 16) 真机反编译实测报告
+! 本机快照已确认 com.vivo.devicereg 存在（Device management 5.4.0.0）。
+! 该包免 Root 无法禁用，DNS 拦截是少数可行的抑制手段之一。
+! -------------------------------------------------------------------
+! --- C1 生效：中国移动 DM（彩讯 SDK）心跳/应用清单/基站上报 ---
+! 心跳 1 天；应用列表与前台时长 7 天周期、留存 15 天；
+! 端点 /sdkService?func=tsdk:postreglog|posthblog|postapplylog|configlog
+||a.fxltsbl.com^
+||b.fxltsbl.com^
+||auc.fxltsbl.com^
+! --- C2 生效：中国电信数据自注册 ---
+! 若插电信卡后出现网络/业务注册异常，把这行注释掉。
+||zzhc.vnet.cn^
+! --- C3 生效：vivo VCode 可视化埋点 ---
+||vcodevisual.vivo.xyz^
+
+! --- C4 可选：vivo 其他遥测组件，默认注释，按需取消 "! " 启用 ---
+! com.bbk.iqoo.logsystem（BBKLOG，persistent=true）
+! ||f-up.vivo.com.cn^
+! ||ro-up.vivo.com.cn^
+! ||err-up.vivo.com.cn^
+! com.vivo.abe / com.vivo.vms / com.vivo.aiengine 的上报端点
+! ||abeacdataort-stsdk.vivo.com.cn^
+! ||vpushort-stsdk.vivo.com.cn^
+! ||ecprivacyort-stsdk.vivo.com.cn^
+! ||appstoreort-stsdk.vivo.com.cn^
+! ||vcode-od.vivo.com.cn^
+! ||vcode-api.vivo.com.cn^
+! ||dsplog.vivo.com.cn^
+! ||tdc.vivo.com.cn^
+! ||unified-id-api.vivo.com.cn^
+!
+! stsdk 埋点大量使用 <业务前缀>-stsdk.vivo.com.cn 连字符命名，
+! *.stsdk.vivo.com.cn 这类通配匹配不到，需逐条列举；
+! 若 AdGuard Home 版本支持通配符，可试 ||*-stsdk.vivo.com.cn^
+! （com.vivo.networkimprove 上报 moni-*stsdk.vivo.com.cn）
+! 用查询日志确认是否命中，不建议一上来就整域封 vivo.com.cn。
+
+! -------------------------------------------------------------------
+! [D 组] 不建议全局封 —— 误伤风险高，仅作记录，保持注释状态
+! -------------------------------------------------------------------
+! loc.map.baidu.com : 百度定位 SDK 端点，SystemHelper 用它取经纬度。
+!   但地图 / 打车 / 外卖 / 天气等大量 App 共用，DNS 全局封会造成
+!   定位异常。正确做法是设备侧撤销定位权限（本次已执行）。
+! ||loc.map.baidu.com^
+!
+! wo.com.cn : 整域封禁会连带联通网上营业厅、流量/话费查询等正常
+!   服务，因此只封 dm 子域，不要写 ||wo.com.cn^ 。
+! ||wo.com.cn^
+
+! -------------------------------------------------------------------
+! 重要限制 / 使用建议
+! -------------------------------------------------------------------
+! 1. SystemHelper 的 serverAddress 可通过 AIDL 远程改写，域名封禁不是
+!    绝对可靠的，设备侧 pm disable-user 是主防线，DNS 只作兜底。
+! 2. com.vivo.devicereg 则相反：免 Root 禁用被 PMS 拒绝，DNS 拦截与
+!    按应用防火墙（NetGuard / RethinkDNS）才是可行手段。
+! 3. devicereg 的电信自注册走短信（硬编码 10659401）与 IMS 注册，
+!    统一远控走 unifiedconfig，均有绕过 DNS 的路径；部分组件内置
+!    硬编码直连 IP，DNS 过滤无法覆盖全部外发。
+! 4. 本机实测 nslookup dm.wo.com.cn 已返回 127.0.0.1，说明上游 DNS
+!    可能已有拦截记录，更印证不能只依赖域名过滤。
+! 5. 端口 18080 / 18081 为非标准端口，AdGuard Home 的 DNS 过滤不区分
+!    端口；如需更严格可在路由器层额外按端口限制。
+! 6. 建议在 AdGuard Home 查询日志中按手机客户端 IP 观察是否还有
+!    *.wo.com.cn / *.fxltsbl.com / *-stsdk.vivo.com.cn 请求，
+!    发现新子域时补进 [A 组] 或 [C 组]。
+! 7. OTA 升级或恢复出厂后组件可能自动恢复启用，请重新核对设备状态。
+! 8. 2026-12-11 实测：pm revoke 可撤销 com.vivo.devicereg 的 9 项
+!    运行时权限，重启后保持不反弹；但 QUERY_ALL_PACKAGES、
+!    PACKAGE_USAGE_STATS、READ_PRIVILEGED_PHONE_STATE 等 signature
+!    权限无法撤销，应用清单/使用统计采集能力仍在，DNS 拦截仍必要。
+! ===================================================================
