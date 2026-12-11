@@ -85,3 +85,4 @@
 @@||s.pemsrv.com^$important
 @@||a.magsrv.com^$important
 ||v66-ad.ndcjl.com^$important
+||sdkgen.data.tianwenca.com^$important
