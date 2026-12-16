@@ -3,10 +3,10 @@
 ||browser.360.cn^
 ||xuexi.cn^
 ||lenovomm.com^
-||p2plive-ws.douyucdn.cn^$important
+#||p2plive-ws.douyucdn.cn^$important
 @@||sinaimg.cn^$important
-@@||douyu.com^$important
-@@||douyucdn.cn^$important
+#@@||douyu.com^$important
+#@@||douyucdn.cn^$important
 @@||getui.com^$important
 @@||tingyun.com^$important
 @@||getui.net^$important
